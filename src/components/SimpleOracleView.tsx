@@ -30,6 +30,7 @@ import { VISUAL_THEMES, VisualThemeId } from "../themes";
 import { TransdimensionalTuningHUD } from "./TransdimensionalTuningHUD";
 import HoloSchematicModal from "./HoloSchematicModal";
 import HoloSchematicPreviewCard from "./HoloSchematicPreviewCard";
+import { PWAInstallButton } from "./PWAInstallButton";
 
 interface SimpleOracleViewProps {
   presets: DimensionPreset[];
@@ -627,6 +628,8 @@ export const SimpleOracleView: React.FC<SimpleOracleViewProps> = ({
               <Share2 className="w-4 h-4 text-emerald-300" />
               <span>{copiedLink ? "¡Enlace Copiado!" : "Compartir"}</span>
             </button>
+
+            <PWAInstallButton />
           </div>
         </div>
       </div>

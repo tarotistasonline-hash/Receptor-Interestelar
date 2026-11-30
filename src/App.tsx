@@ -85,6 +85,8 @@ import { TransdimensionalTuningHUD } from "./components/TransdimensionalTuningHU
 import { WELCOME_AUDIO_EXPLANATION } from "./components/WelcomeVoiceGuide";
 import HoloSchematicModal from "./components/HoloSchematicModal";
 import HoloSchematicPreviewCard from "./components/HoloSchematicPreviewCard";
+import { PWAInstallButton } from "./components/PWAInstallButton";
+import { OfflineIndicator } from "./components/OfflineIndicator";
 import { safeStorage, safeRandomId } from "./utils/storage";
 
 const safeCancelSpeech = () => {
@@ -2862,6 +2864,7 @@ const ensureVoidTransmitExtras = (resp: TransmitResponse): TransmitResponse => (
                     {isGlitchMode ? "Modo Glitch: ON ⚡" : "Modo Glitch: OFF"}
                   </span>
                 </button>
+                <PWAInstallButton compact />
               </>
             )}
 
@@ -6116,6 +6119,9 @@ const ensureVoidTransmitExtras = (resp: TransmitResponse): TransmitResponse => (
         onClose={() => setIsHoloModalOpen(false)}
         initialTab={holoModalTab}
       />
+
+      {/* Indicador PWA Offline */}
+      <OfflineIndicator />
     </div>
   );
 }

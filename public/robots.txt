@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+Sitemap: https://ais-pre-nyechboxmcgvyajxokompy-172786148761.us-east1.run.app/sitemap.xml

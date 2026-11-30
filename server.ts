@@ -907,6 +907,34 @@ app.get("/googlee814d7c05b3fbac6.html", (req, res) => {
   res.type("text/html").send("google-site-verification: googlee814d7c05b3fbac6.html\n");
 });
 
+// Dynamic XML Sitemap Endpoint for Search Engine Indexing
+app.get("/sitemap.xml", (req, res) => {
+  const defaultPublicUrl = "https://ais-pre-nyechboxmcgvyajxokompy-172786148761.us-east1.run.app";
+  let baseUrl = defaultPublicUrl;
+  const envUrl = process.env.APP_URL?.trim();
+  if (envUrl) {
+    baseUrl = envUrl.replace("://ais-dev-", "://ais-pre-").replace(/\/+$/, "");
+  } else {
+    const reqHost = req.get("host");
+    if (reqHost && !reqHost.includes("localhost") && !reqHost.includes("127.0.0.1") && !reqHost.startsWith("ais-dev-")) {
+      const proto = req.get("x-forwarded-proto") || req.protocol || "https";
+      baseUrl = `${proto}://${reqHost}`.replace(/\/+$/, "");
+    }
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${baseUrl}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+  res.type("application/xml; charset=utf-8").send(xml);
+});
+
 // Vite Setup for Development and static build for Production
 async function startServer() {
   const publicPath = path.join(process.cwd(), "public");
